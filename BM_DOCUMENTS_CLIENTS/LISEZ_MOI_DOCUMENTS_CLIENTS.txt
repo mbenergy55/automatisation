@@ -1,0 +1,54 @@
+BM DOCUMENTS CLIENTS - Multi-tableaux + upload Monday
+
+1) Lance START_DOCUMENTS_CLIENTS.BAT
+2) Coche le ou les tableaux a surveiller
+3) Le programme scanne :
+   - la colonne Fichier
+   - les mises a jour / commentaires
+   - PAS la Galerie de fichiers
+
+Sortie Drive : G:\Mon Drive\NEW BM ACTION\NOM PRENOM
+
+Le fichier original est conserve dans :
+00_RECU
+
+Les documents non reconnus vont dans :
+A_VERIFIER
+
+Detection / separation :
+- Devis
+- Mandat MPR
+- Cadre contribution
+- Attestation representant unique
+- Avis impot
+- CNI
+- Taxe fonciere / acte notarie
+
+Upload automatique dans Monday :
+Seulement ces 4 documents sont renvoyes vers Monday si les colonnes existent :
+- Devis -> Fichier Devis
+- Mandat MPR -> Fichier Mandat MPR
+- Cadre contribution -> Fichier Cadre contribution
+- Attestation representant unique -> Fichier Attestation représentant unique
+
+Important : ne pas remettre les fichiers traites dans la colonne Fichier.
+Le programme ne scanne pas les colonnes de sortie.
+
+Si tu veux retester les memes fichiers, supprime :
+G:\Mon Drive\NEW BM ACTION\_processed_assets_documents_multi.json
+
+
+MISE A JOUR UPLOAD MONDAY:
+Le programme peut uploader automatiquement vers les colonnes fichier suivantes si elles existent dans le tableau:
+- Fichier Devis
+- Fichier Mandat MPR
+- Fichier Cadre contribution
+- Fichier Attestation représentant unique
+- Fichier Avis impot
+
+Les fichiers entrants restent uniquement dans la colonne Fichier ou dans les mises à jour/commentaires.
+
+MAJ ARCKELIA / DEVIS COMPLET :
+- Les gros devis qui commencent par DEVIS et contiennent des CGV / articles juridiques restent en un seul fichier Devis complet.
+- Les mentions CEE dans les conditions d'un devis ne sont plus prises pour un Cadre de contribution.
+- Le vrai Cadre de contribution est reconnu seulement avec la structure du formulaire : dispositif CEE, au benefice de, date proposition, nature des travaux, fiche CEE, signature beneficiaire.
